@@ -1,9 +1,6 @@
-# How to Use Study Planner
+﻿# How to Use Study Planner
 
-1. Open Study Planner and select **Register**; complete the registration form and submit it to create your account.
-2. After registration, select **Login** and sign in with the email address and password you registered with.
-3. Open **Courses**, select **Add Course**, enter the course information requested by the form, and save the course.
-4. Open **Assignments**, select **Add Assignment**, choose the course it belongs to, enter the assignment title, due date, and priority, and save it.
-5. When you finish an assignment, find it in the assignment list and use its completion checkbox or **Mark Complete** control to mark it as done; use the same control again if you need to mark it as not done.
-
-
+1. Open Study Planner and select **Register**, enter your email and a password (at least 6 characters with an uppercase letter, a lowercase letter, a number and a symbol), and submit the form. If the page asks you to confirm your account, follow the confirmation link, then select **Login** and sign in.
+2. Select **Courses** in the menu, type the **Course name** (the code and term are optional), and select **Add course**.
+3. Select **Assignments**, choose the course it belongs to, enter the **Title**, **Due date** and **Priority** (notes are optional), and select **Add assignment**.
+4. When you finish an assignment, tick the checkbox in its **Done** column and its status changes to Complete. Untick the box to mark it as not complete again.

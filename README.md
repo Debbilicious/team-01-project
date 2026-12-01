@@ -26,3 +26,9 @@ The dashboard will display assignments due during the week, helping students sta
 ### Target Audience
 Online students who balance school, work, and other responsibilities.
 =======
+
+## Getting started (for teammates)
+1. Install the .NET 8 SDK (any 8.0.x version works).
+2. Clone the repo and open a terminal in the StudyPlanner folder.
+3. Run: dotnet run
+The database is created automatically the first time the app starts. Open the address shown in the terminal, register a test account, and log in.
