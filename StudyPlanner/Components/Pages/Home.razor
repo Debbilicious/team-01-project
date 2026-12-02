@@ -1,7 +1,80 @@
 ﻿@page "/"
+@page "/dashboard"
+@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@using StudyPlanner.Data
+@using StudyPlanner.Models
+@inject ApplicationDbContext Db
+@inject AuthenticationStateProvider AuthProvider
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Dashboard</PageTitle>
 
-<h1>Hello, world!</h1>
+<AuthorizeView>
+    <Authorized>
+        <h1>My dashboard</h1>
 
-Welcome to your new app.
+        <h2 class="h4">At a glance</h2>
+        <ul class="list-unstyled d-flex flex-wrap gap-3">
+            <li class="border rounded p-3"><strong class="fs-3">@courseCount</strong><br />Courses</li>
+            <li class="border rounded p-3"><strong class="fs-3">@overdue.Count</strong><br />Overdue</li>
+            <li class="border rounded p-3"><strong class="fs-3">@dueThisWeek.Count</strong><br />Due this week</li>
+            <li class="border rounded p-3"><strong class="fs-3">@completedCount</strong><br />Completed</li>
+        </ul>
+
+        <section aria-labelledby="overdue-heading" class="mb-4">
+            <h2 id="overdue-heading" class="h4">Overdue</h2>
+            <AssignmentList Items="overdue" Caption="Overdue assignments"
+                            EmptyText="Nothing is overdue. Nice work." />
+        </section>
+
+        <section aria-labelledby="week-heading" class="mb-4">
+            <h2 id="week-heading" class="h4">Due this week</h2>
+            <p class="text-muted">From today (@today.ToString("d MMM")) to @today.AddDays(6).ToString("d MMM"), assignments that are not complete.</p>
+            <AssignmentList Items="dueThisWeek" Caption="Assignments due this week"
+                            EmptyText="Nothing is due this week." />
+        </section>
+
+        <p><a class="btn btn-primary" href="assignments">Manage my assignments</a>
+           <a class="btn btn-outline-primary ms-2" href="courses">Manage my courses</a></p>
+    </Authorized>
+    <NotAuthorized>
+        <h1>Study Planner</h1>
+        <p>A private planner for online students. Keep your courses and assignments in one place, with due dates and priorities, and see what is due this week.</p>
+        <p>
+            <a class="btn btn-primary" href="Account/Register">Register</a>
+            <a class="btn btn-outline-primary ms-2" href="Account/Login">Log in</a>
+        </p>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private int courseCount;
+    private int completedCount;
+    private List<Assignment> overdue = new();
+    private List<Assignment> dueThisWeek = new();
+    private readonly DateTime today = DateTime.Today;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthProvider.GetAuthenticationStateAsync();
+        if (state.User.Identity?.IsAuthenticated != true) return;
+
+        var ownerId = state.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "";
+
+        courseCount = await Db.Courses.CountAsync(c => c.OwnerId == ownerId);
+        completedCount = await Db.Assignments.CountAsync(a => a.OwnerId == ownerId && a.IsComplete);
+
+        var open = await Db.Assignments
+            .Where(a => a.OwnerId == ownerId && !a.IsComplete)
+            .Include(a => a.Course)
+            .OrderBy(a => a.DueDate)
+            .ToListAsync();
+
+        overdue = open.Where(a => a.DueDate.Date < today).ToList();
+        dueThisWeek = open
+            .Where(a => a.DueDate.Date >= today && a.DueDate.Date < today.AddDays(7))
+            .OrderBy(a => a.DueDate)
+            .ThenByDescending(a => a.Priority)
+            .ToList();
+    }
+}
