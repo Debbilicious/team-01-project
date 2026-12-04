@@ -32,3 +32,8 @@ Online students who balance school, work, and other responsibilities.
 2. Clone the repo and open a terminal in the StudyPlanner folder.
 3. Run: dotnet run
 The database is created automatically the first time the app starts. Open the address shown in the terminal, register a test account, and log in.
+
+## Live site
+https://team-01-project.onrender.com
+
+Note: the site runs on a free hosting plan. It sleeps after about 15 minutes without visitors, so the first page load can take a minute, and the demo database resets when the site restarts, so register a new account to try it.
