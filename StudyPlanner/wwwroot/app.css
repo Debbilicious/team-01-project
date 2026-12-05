@@ -88,3 +88,24 @@ img, table { max-width: 100%; }
     .form-control, .form-select { max-width: 100%; }
     .btn { min-height: 44px; }
 }
+
+/* ===== Study Planner polish (all colors checked for WCAG AA contrast) ===== */
+h1 { color: #163C6B; border-bottom: 3px solid var(--sp-primary); padding-bottom: .4rem; margin-bottom: 1.25rem; }
+h2.h4 { color: #163C6B; }
+
+.stat-card { background: var(--sp-panel); border-left: 6px solid var(--sp-primary); border-radius: .5rem; padding: 1rem 1.25rem; min-width: 9rem; }
+.stat-card strong { color: #163C6B; }
+
+.table thead th { background: #E8EDF3; color: var(--sp-text); }
+
+.chip { display: inline-block; padding: .15rem .65rem; border-radius: 999px; font-weight: 600; font-size: .875rem; border: 1px solid currentColor; }
+.chip-high, .chip-overdue { background: #FDECEA; color: #8A1C12; }
+.chip-medium { background: #FFF4DB; color: #7A4B00; }
+.chip-low, .chip-complete { background: #E3F4F1; color: #0B5D56; }
+.chip-open { background: #E8EDF3; color: var(--sp-text); }
+
+.btn-outline-primary { color: var(--sp-primary); border-color: var(--sp-primary); }
+.btn-outline-primary:hover, .btn-outline-primary:focus { background: var(--sp-primary); border-color: var(--sp-primary); color: #fff; }
+.btn-outline-danger { color: var(--sp-danger); border-color: var(--sp-danger); }
+.btn-outline-danger:hover, .btn-outline-danger:focus { background: var(--sp-danger); border-color: var(--sp-danger); color: #fff; }
+.btn-danger { background: var(--sp-danger); border-color: var(--sp-danger); }

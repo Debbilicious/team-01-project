@@ -1,4 +1,4 @@
-﻿@using StudyPlanner.Models
+@using StudyPlanner.Models
 
 @if (Items.Count == 0)
 {
@@ -24,7 +24,7 @@ else
                         <th scope="row">@a.Title</th>
                         <td>@a.Course?.Name</td>
                         <td>@a.DueDate.ToString("ddd, d MMM yyyy")</td>
-                        <td>@a.Priority</td>
+                        <td><span class="chip @PriorityClass(a.Priority)">@a.Priority</span></td>
                     </tr>
                 }
             </tbody>
@@ -36,4 +36,11 @@ else
     [Parameter] public List<Assignment> Items { get; set; } = new();
     [Parameter] public string Caption { get; set; } = "";
     [Parameter] public string EmptyText { get; set; } = "Nothing here.";
+
+    private static string PriorityClass(Priority p) => p switch
+    {
+        Priority.High => "chip-high",
+        Priority.Medium => "chip-medium",
+        _ => "chip-low"
+    };
 }
