@@ -11,80 +11,99 @@
 
 <PageTitle>Courses</PageTitle>
 
-<h1>My courses</h1>
-
-<section aria-labelledby="form-heading" class="mb-4">
-    <h2 id="form-heading" class="h4">@(form.Id == 0 ? "Add a course" : "Edit course")</h2>
-    <EditForm Model="form" OnValidSubmit="SaveAsync">
-        <DataAnnotationsValidator />
-        <ValidationSummary />
-
-        <div class="mb-3">
-            <label for="course-name" class="form-label">Course name</label>
-            <InputText id="course-name" class="form-control" @bind-Value="form.Name" />
-            <ValidationMessage For="() => form.Name" />
+<div class="sp-page sp-courses">
+    <div class="sp-page-header">
+        <div>
+            <h1>My courses</h1>
+            <p class="sp-page-intro">Organize the courses you are taking this term.</p>
         </div>
-        <div class="mb-3">
-            <label for="course-code" class="form-label">Course code (optional)</label>
-            <InputText id="course-code" class="form-control" @bind-Value="form.Code" />
-            <ValidationMessage For="() => form.Code" />
+    </div>
+
+    <section aria-labelledby="form-heading" class="sp-panel sp-form-panel mb-4">
+        <h2 id="form-heading" class="h4">@(form.Id == 0 ? "Add a course" : "Edit course")</h2>
+        <EditForm Model="form" OnValidSubmit="SaveAsync" class="sp-form-grid">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="mb-3 sp-field">
+                <label for="course-name" class="form-label">Course name</label>
+                <InputText id="course-name" class="form-control" @bind-Value="form.Name" />
+                <ValidationMessage For="() => form.Name" />
+            </div>
+            <div class="mb-3 sp-field">
+                <label for="course-code" class="form-label">Course code (optional)</label>
+                <InputText id="course-code" class="form-control" @bind-Value="form.Code" />
+                <ValidationMessage For="() => form.Code" />
+            </div>
+            <div class="mb-3 sp-field">
+                <label for="course-term" class="form-label">Term (optional)</label>
+                <InputText id="course-term" class="form-control" @bind-Value="form.Term" />
+                <ValidationMessage For="() => form.Term" />
+            </div>
+
+            <div class="sp-form-actions">
+                <button type="submit" class="btn btn-primary">@(form.Id == 0 ? "Add course" : "Save changes")</button>
+                @if (form.Id != 0)
+                {
+                    <button type="button" class="btn btn-outline-secondary" @onclick="CancelEdit">Cancel</button>
+                }
+            </div>
+        </EditForm>
+    </section>
+
+    <p role="status" aria-live="polite" class="sp-status-message">@message</p>
+
+    @if (courses.Count == 0)
+    {
+        <div class="sp-empty-state">
+            <h2 class="h5">No courses yet</h2>
+            <p>You have no courses yet. Add your first course using the form above.</p>
         </div>
-        <div class="mb-3">
-            <label for="course-term" class="form-label">Term (optional)</label>
-            <InputText id="course-term" class="form-control" @bind-Value="form.Term" />
-            <ValidationMessage For="() => form.Term" />
-        </div>
-
-        <button type="submit" class="btn btn-primary">@(form.Id == 0 ? "Add course" : "Save changes")</button>
-        @if (form.Id != 0)
-        {
-            <button type="button" class="btn btn-outline-secondary ms-2" @onclick="CancelEdit">Cancel</button>
-        }
-    </EditForm>
-</section>
-
-<p role="status">@message</p>
-
-@if (courses.Count == 0)
-{
-    <p>You have no courses yet. Add your first course above.</p>
-}
-else
-{
-    <table class="table">
-        <caption class="visually-hidden">Your courses</caption>
-        <thead>
-            <tr>
-                <th scope="col">Course</th>
-                <th scope="col">Code</th>
-                <th scope="col">Term</th>
-                <th scope="col">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var c in courses)
-            {
-                <tr>
-                    <th scope="row">@c.Name</th>
-                    <td>@c.Code</td>
-                    <td>@c.Term</td>
-                    <td>
-                        <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => Edit(c)" aria-label="Edit @c.Name">Edit</button>
-                        @if (confirmDeleteId == c.Id)
+    }
+    else
+    {
+        <section aria-labelledby="courses-list-heading" class="sp-panel">
+            <h2 id="courses-list-heading" class="h4">Your courses</h2>
+            <div class="sp-table-wrap" role="region" aria-label="Your courses; scroll horizontally to see all columns" tabindex="0">
+                <table class="table sp-data-table sp-course-table">
+                    <caption class="visually-hidden">Your courses and available actions</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Course</th>
+                            <th scope="col">Code</th>
+                            <th scope="col">Term</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in courses)
                         {
-                            <button type="button" class="btn btn-sm btn-danger" @onclick="() => DeleteAsync(c.Id)" aria-label="Confirm delete @c.Name">Confirm delete</button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => confirmDeleteId = null">Cancel</button>
+                            <tr>
+                                <th scope="row">@c.Name</th>
+                                <td>@c.Code</td>
+                                <td>@c.Term</td>
+                                <td>
+                                    <div class="sp-table-actions">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => Edit(c)" aria-label="Edit @c.Name">Edit</button>
+                                        @if (confirmDeleteId == c.Id)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-danger" @onclick="() => DeleteAsync(c.Id)" aria-label="Confirm delete @c.Name">Confirm delete</button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => confirmDeleteId = null">Cancel</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => confirmDeleteId = c.Id" aria-label="Delete @c.Name">Delete</button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
                         }
-                        else
-                        {
-                            <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => confirmDeleteId = c.Id" aria-label="Delete @c.Name">Delete</button>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+</div>
 
 @code {
     private List<Course> courses = new();

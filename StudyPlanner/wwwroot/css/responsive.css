@@ -1,0 +1,451 @@
+/* ================================================================
+   STUDY PLANNER - RESPONSIVE LAYOUT
+   Mobile-first refinements for phone, tablet and desktop viewports.
+   Loaded after app.css and Bootstrap in Components/App.razor.
+   ================================================================ */
+
+:root {
+    --sp-primary: #1d4e89;
+    --sp-primary-dark: #163c6b;
+    --sp-text: #1f2937;
+    --sp-muted: #526071;
+    --sp-border: #dce3ec;
+    --sp-panel: #ffffff;
+    --sp-panel-soft: #f5f8fc;
+    --sp-page-width: 78rem;
+    --sp-radius: 0.8rem;
+    --sp-page-gap: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+}
+
+body {
+    color: var(--sp-text);
+    overflow-x: clip;
+    line-height: 1.55;
+}
+
+@supports not (overflow-x: clip) {
+    body { overflow-x: hidden; }
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+
+main,
+article,
+section,
+.container,
+.container-fluid,
+.row,
+[class*="col-"],
+.card,
+.card-body {
+    min-width: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+th,
+td,
+label {
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+    line-height: 1.2;
+    margin-bottom: 0.55rem;
+}
+
+h2 { line-height: 1.3; }
+
+:focus-visible {
+    outline: 3px solid #2563a6;
+    outline-offset: 3px;
+}
+
+/* Keyboard users can skip directly to the page content. */
+.sp-skip-link {
+    position: fixed;
+    z-index: 2000;
+    top: 0.5rem;
+    left: 0.5rem;
+    transform: translateY(-180%);
+    padding: 0.75rem 1rem;
+    color: #ffffff;
+    background: #163c6b;
+    border-radius: 0.5rem;
+}
+
+.sp-skip-link:focus {
+    transform: translateY(0);
+    color: #ffffff;
+}
+
+/* Every project page has a consistent, fluid content boundary. */
+.sp-page {
+    width: 100%;
+    max-width: var(--sp-page-width);
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.sp-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.sp-page-header h1 { margin-bottom: 0.35rem; }
+
+.sp-page-intro {
+    margin: 0;
+    color: var(--sp-muted);
+}
+
+/* Consistent surfaces for forms, data sections and dashboard panels. */
+.sp-panel {
+    min-width: 0;
+    padding: clamp(0.9rem, 2vw, 1.35rem);
+    background: var(--sp-panel);
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius);
+    box-shadow: 0 2px 10px rgba(31, 41, 55, 0.035);
+}
+
+.sp-panel > :last-child { margin-bottom: 0; }
+.sp-panel > h2:first-child { margin-bottom: 1rem; }
+
+.sp-form-panel {
+    max-width: 68rem;
+    background: var(--sp-panel-soft);
+}
+
+/* The EditForm itself is a responsive grid; its validation and actions span it. */
+form.sp-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 1.15rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.sp-form-grid > * { min-width: 0; }
+
+.sp-form-grid .validation-summary-valid,
+.sp-form-grid .validation-summary-errors,
+.sp-form-grid .sp-field-full,
+.sp-form-grid .sp-form-actions {
+    grid-column: 1 / -1;
+}
+
+.sp-field {
+    min-width: 0;
+    width: 100%;
+}
+
+.sp-field label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.sp-field input:not([type="checkbox"]),
+.sp-field select,
+.sp-field textarea,
+.sp-field .form-control,
+.sp-field .form-select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Override the starter template's 32rem input cap within responsive forms. */
+.sp-form-grid .form-control,
+.sp-form-grid .form-select,
+.sp-filter-grid .form-control,
+.sp-filter-grid .form-select {
+    max-width: 100%;
+}
+
+.sp-form-actions,
+.sp-actions,
+.sp-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.sp-form-actions { margin-top: 0.25rem; }
+
+.btn {
+    min-height: 44px;
+    white-space: normal;
+}
+
+.sp-form-actions .btn,
+.sp-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Course/assignment filters use four columns on wide screens, then reflow. */
+.sp-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.sp-filter-actions {
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.sp-count-message,
+.sp-status-message {
+    margin: 0.5rem 0 0;
+    color: var(--sp-muted);
+}
+
+.sp-empty-state {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    background: var(--sp-panel-soft);
+    border: 1px dashed #b8c6d8;
+    border-radius: var(--sp-radius);
+}
+
+.sp-empty-state > :last-child { margin-bottom: 0; }
+
+/* Dashboard statistic cards. */
+.sp-dashboard-section { margin-bottom: 1.5rem; }
+
+.sp-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+}
+
+.sp-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 6.5rem;
+    padding: 1rem;
+    background: var(--sp-panel-soft);
+    border: 1px solid var(--sp-border);
+    border-radius: 0.7rem;
+}
+
+.sp-stat-value {
+    color: var(--sp-primary);
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    line-height: 1.15;
+}
+
+.sp-stat-label {
+    margin-top: 0.3rem;
+    color: var(--sp-muted);
+    font-size: 0.95rem;
+}
+
+.sp-dashboard-actions { margin-top: 1.25rem; }
+
+.sp-welcome-panel {
+    max-width: 52rem;
+    margin: clamp(1rem, 5vw, 3rem) auto;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    background: var(--sp-panel-soft);
+    border: 1px solid var(--sp-border);
+    border-radius: var(--sp-radius);
+}
+
+.sp-eyebrow {
+    color: var(--sp-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Tables stay readable inside their own keyboard-scrollable viewport. */
+.sp-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+    border-radius: 0.35rem;
+}
+
+.sp-data-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+.sp-data-table th,
+.sp-data-table td {
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.sp-course-table { min-width: 590px; }
+.sp-assignment-table { min-width: 790px; }
+.sp-dashboard-table { min-width: 470px; }
+
+.sp-table-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    min-width: 10rem;
+}
+
+.sp-table-actions .btn {
+    min-height: 38px;
+}
+
+.sp-complete-checkbox {
+    width: 1.2rem;
+    height: 1.2rem;
+    min-height: 1.2rem;
+    cursor: pointer;
+}
+
+.sp-assignment-notes {
+    max-width: 24rem;
+    margin-top: 0.25rem;
+    white-space: normal;
+}
+
+/* Keep account and identity pages usable as well as the main planner pages. */
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    min-width: 0;
+}
+
+.validation-message,
+.validation-summary-errors {
+    color: #a61b1b;
+}
+
+/* Tablets: retain two-column content without squeezing fields. */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .sp-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sp-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones and narrow windows. */
+@media (max-width: 640.98px) {
+    .sp-page-header {
+        flex-direction: column;
+        align-items: stretch;
+        margin-bottom: 1rem;
+    }
+
+    form.sp-form-grid,
+    .sp-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .sp-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .sp-stat-card {
+        min-height: 5.5rem;
+        padding: 0.8rem;
+    }
+
+    .sp-form-actions,
+    .sp-actions {
+        width: 100%;
+    }
+
+    .sp-form-actions .btn,
+    .sp-actions .btn {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .sp-filter-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sp-filter-actions .btn { width: 100%; }
+    .sp-count-message { margin-top: 0; }
+
+    .sp-panel { padding: 0.9rem; }
+    .sp-welcome-panel { margin-block: 0.5rem; }
+}
+
+/* Very narrow phones. */
+@media (max-width: 359.98px) {
+    .sp-stats-grid { grid-template-columns: minmax(0, 1fr); }
+    .sp-panel { padding: 0.75rem; }
+}
+
+/* Landscape phones: avoid overly tall navigation while retaining scroll access. */
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 900px) {
+    .nav-scrollable { max-height: calc(100vh - 3.5rem); }
+    .sp-page-header { margin-bottom: 0.75rem; }
+}
+
+/* Honour the user's reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

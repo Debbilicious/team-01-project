@@ -123,3 +123,70 @@
         overflow-y: auto;
     }
 }
+
+
+/* Responsive and keyboard-accessible navigation refinements. */
+.top-row {
+    position: relative;
+    min-height: 3.5rem;
+}
+
+.navbar-toggler {
+    z-index: 5;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 0.5rem;
+}
+
+.navbar-toggler:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.nav-scrollable {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.nav-item ::deep .nav-link {
+    min-height: 2.75rem;
+    height: auto;
+    line-height: 1.35;
+    padding: 0.7rem 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.nav-item ::deep form {
+    margin: 0;
+}
+
+.nav-item ::deep button.nav-link {
+    text-align: left;
+    min-height: 2.75rem;
+}
+
+@media (max-width: 640.98px) {
+    .top-row {
+        padding-right: 4.75rem !important;
+    }
+
+    .navbar-toggler {
+        top: 0.45rem;
+        right: 0.75rem;
+    }
+
+    .nav-scrollable {
+        max-height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+}
+
+@media (min-width: 641px) {
+    .nav-scrollable {
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+}

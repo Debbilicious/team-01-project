@@ -429,3 +429,7 @@ FodyWeavers.xsd
 *.db
 *.db-shm
 *.db-wal
+RUN-STUDYPLANNER.bat
+RUN-STUDYPLANNER.ps1
+docs/W05-RESPONSIVE-WORK.md
+docs/W05-CANVAS-SUBMISSION-DRAFT.md
