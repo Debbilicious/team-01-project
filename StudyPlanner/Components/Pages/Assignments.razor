@@ -155,8 +155,8 @@ else
                     </th>
                     <td>@a.Course?.Name</td>
                     <td>@a.DueDate.ToString("ddd, d MMM yyyy")</td>
-                    <td>@a.Priority</td>
-                    <td>@StatusText(a)</td>
+                    <td><span class="chip @PriorityClass(a.Priority)">@a.Priority</span></td>
+                    <td><span class="chip @StatusClass(a)">@StatusText(a)</span></td>
                     <td>
                         <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => Edit(a)" aria-label="Edit @a.Title">Edit</button>
                         @if (confirmDeleteId == a.Id)
@@ -248,6 +248,10 @@ else
             .ThenBy(a => a.DueDate)
             .ToListAsync();
     }
+
+    private static string PriorityClass(Priority p) => p switch { Priority.High => "chip-high", Priority.Medium => "chip-medium", _ => "chip-low" };
+
+    private static string StatusClass(Assignment a) => a.IsComplete ? "chip-complete" : (a.DueDate.Date < DateTime.Today ? "chip-overdue" : "chip-open");
 
     private static string StatusText(Assignment a)
     {
@@ -344,4 +348,5 @@ else
         await LoadAsync();
     }
 }
+
 

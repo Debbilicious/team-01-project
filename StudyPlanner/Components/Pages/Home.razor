@@ -15,10 +15,10 @@
 
         <h2 class="h4">At a glance</h2>
         <ul class="list-unstyled d-flex flex-wrap gap-3">
-            <li class="border rounded p-3"><strong class="fs-3">@courseCount</strong><br />Courses</li>
-            <li class="border rounded p-3"><strong class="fs-3">@overdue.Count</strong><br />Overdue</li>
-            <li class="border rounded p-3"><strong class="fs-3">@dueThisWeek.Count</strong><br />Due this week</li>
-            <li class="border rounded p-3"><strong class="fs-3">@completedCount</strong><br />Completed</li>
+            <li class="stat-card"><strong class="fs-3">@courseCount</strong><br />Courses</li>
+            <li class="stat-card"><strong class="fs-3">@overdue.Count</strong><br />Overdue</li>
+            <li class="stat-card"><strong class="fs-3">@dueThisWeek.Count</strong><br />Due this week</li>
+            <li class="stat-card"><strong class="fs-3">@completedCount</strong><br />Completed</li>
         </ul>
 
         <section aria-labelledby="overdue-heading" class="mb-4">
@@ -78,3 +78,4 @@
             .ToList();
     }
 }
+
