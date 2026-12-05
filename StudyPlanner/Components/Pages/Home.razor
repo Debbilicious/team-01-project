@@ -11,39 +11,67 @@
 
 <AuthorizeView>
     <Authorized>
-        <h1>My dashboard</h1>
+        <div class="sp-page sp-dashboard">
+            <div class="sp-page-header">
+                <div>
+                    <h1>My dashboard</h1>
+                    <p class="sp-page-intro">A quick view of your courses and upcoming work.</p>
+                </div>
+            </div>
 
-        <h2 class="h4">At a glance</h2>
-        <ul class="list-unstyled d-flex flex-wrap gap-3">
-            <li class="stat-card"><strong class="fs-3">@courseCount</strong><br />Courses</li>
-            <li class="stat-card"><strong class="fs-3">@overdue.Count</strong><br />Overdue</li>
-            <li class="stat-card"><strong class="fs-3">@dueThisWeek.Count</strong><br />Due this week</li>
-            <li class="stat-card"><strong class="fs-3">@completedCount</strong><br />Completed</li>
-        </ul>
+            <section aria-labelledby="glance-heading" class="sp-dashboard-section">
+                <h2 id="glance-heading" class="h4">At a glance</h2>
+                <ul class="list-unstyled sp-stats-grid">
+                    <li class="sp-stat-card">
+                        <strong class="sp-stat-value">@courseCount</strong>
+                        <span class="sp-stat-label">Courses</span>
+                    </li>
+                    <li class="sp-stat-card">
+                        <strong class="sp-stat-value">@overdue.Count</strong>
+                        <span class="sp-stat-label">Overdue</span>
+                    </li>
+                    <li class="sp-stat-card">
+                        <strong class="sp-stat-value">@dueThisWeek.Count</strong>
+                        <span class="sp-stat-label">Due this week</span>
+                    </li>
+                    <li class="sp-stat-card">
+                        <strong class="sp-stat-value">@completedCount</strong>
+                        <span class="sp-stat-label">Completed</span>
+                    </li>
+                </ul>
+            </section>
 
-        <section aria-labelledby="overdue-heading" class="mb-4">
-            <h2 id="overdue-heading" class="h4">Overdue</h2>
-            <AssignmentList Items="overdue" Caption="Overdue assignments"
-                            EmptyText="Nothing is overdue. Nice work." />
-        </section>
+            <section aria-labelledby="overdue-heading" class="sp-panel mb-4">
+                <h2 id="overdue-heading" class="h4">Overdue</h2>
+                <AssignmentList Items="overdue" Caption="Overdue assignments"
+                                EmptyText="Nothing is overdue. Nice work." />
+            </section>
 
-        <section aria-labelledby="week-heading" class="mb-4">
-            <h2 id="week-heading" class="h4">Due this week</h2>
-            <p class="text-muted">From today (@today.ToString("d MMM")) to @today.AddDays(6).ToString("d MMM"), assignments that are not complete.</p>
-            <AssignmentList Items="dueThisWeek" Caption="Assignments due this week"
-                            EmptyText="Nothing is due this week." />
-        </section>
+            <section aria-labelledby="week-heading" class="sp-panel mb-4">
+                <h2 id="week-heading" class="h4">Due this week</h2>
+                <p class="text-muted">From today (@today.ToString("d MMM")) to @today.AddDays(6).ToString("d MMM"), assignments that are not complete.</p>
+                <AssignmentList Items="dueThisWeek" Caption="Assignments due this week"
+                                EmptyText="Nothing is due this week." />
+            </section>
 
-        <p><a class="btn btn-primary" href="assignments">Manage my assignments</a>
-           <a class="btn btn-outline-primary ms-2" href="courses">Manage my courses</a></p>
+            <div class="sp-actions sp-dashboard-actions">
+                <a class="btn btn-primary" href="assignments">Manage my assignments</a>
+                <a class="btn btn-outline-primary" href="courses">Manage my courses</a>
+            </div>
+        </div>
     </Authorized>
     <NotAuthorized>
-        <h1>Study Planner</h1>
-        <p>A private planner for online students. Keep your courses and assignments in one place, with due dates and priorities, and see what is due this week.</p>
-        <p>
-            <a class="btn btn-primary" href="Account/Register">Register</a>
-            <a class="btn btn-outline-primary ms-2" href="Account/Login">Log in</a>
-        </p>
+        <div class="sp-page sp-welcome">
+            <div class="sp-welcome-panel">
+                <p class="sp-eyebrow">Plan your semester with confidence</p>
+                <h1>Study Planner</h1>
+                <p>A private planner for online students. Keep your courses and assignments in one place, with due dates and priorities, and see what is due this week.</p>
+                <div class="sp-actions">
+                    <a class="btn btn-primary" href="Account/Register">Register</a>
+                    <a class="btn btn-outline-primary" href="Account/Login">Log in</a>
+                </div>
+            </div>
+        </div>
     </NotAuthorized>
 </AuthorizeView>
 
@@ -78,4 +106,3 @@
             .ToList();
     }
 }
-

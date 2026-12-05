@@ -11,169 +11,200 @@
 
 <PageTitle>Assignments</PageTitle>
 
-<h1>My assignments</h1>
-
-@if (courses.Count == 0)
-{
-    <p>You need at least one course before you can add assignments. <a href="courses">Add a course first.</a></p>
-}
-else
-{
-    <section aria-labelledby="form-heading" class="mb-4">
-        <h2 id="form-heading" class="h4">@(form.Id == 0 ? "Add an assignment" : "Edit assignment")</h2>
-        <EditForm Model="form" OnValidSubmit="SaveAsync">
-            <DataAnnotationsValidator />
-            <ValidationSummary />
-
-            <div class="mb-3">
-                <label for="a-course" class="form-label">Course</label>
-                <InputSelect id="a-course" class="form-select" @bind-Value="form.CourseId">
-                    <option value="0">Choose a course</option>
-                    @foreach (var c in courses)
-                    {
-                        <option value="@c.Id">@c.Name</option>
-                    }
-                </InputSelect>
-            </div>
-            <div class="mb-3">
-                <label for="a-title" class="form-label">Title</label>
-                <InputText id="a-title" class="form-control" @bind-Value="form.Title" />
-                <ValidationMessage For="() => form.Title" />
-            </div>
-            <div class="mb-3">
-                <label for="a-due" class="form-label">Due date</label>
-                <InputDate id="a-due" class="form-control" @bind-Value="form.DueDate" />
-                <ValidationMessage For="() => form.DueDate" />
-            </div>
-            <div class="mb-3">
-                <label for="a-priority" class="form-label">Priority</label>
-                <InputSelect id="a-priority" class="form-select" @bind-Value="form.Priority">
-                    @foreach (var p in Enum.GetValues<Priority>())
-                    {
-                        <option value="@p">@p</option>
-                    }
-                </InputSelect>
-            </div>
-            <div class="mb-3">
-                <label for="a-notes" class="form-label">Notes (optional)</label>
-                <InputTextArea id="a-notes" class="form-control" rows="3" @bind-Value="form.Notes" />
-                <ValidationMessage For="() => form.Notes" />
-            </div>
-
-            <button type="submit" class="btn btn-primary">@(form.Id == 0 ? "Add assignment" : "Save changes")</button>
-            @if (form.Id != 0)
-            {
-                <button type="button" class="btn btn-outline-secondary ms-2" @onclick="CancelEdit">Cancel</button>
-            }
-        </EditForm>
-    </section>
-}
-
-@if (assignments.Count > 0)
-{
-    <section aria-labelledby="filter-heading" class="mb-3">
-        <h2 id="filter-heading" class="h4">Filter and sort</h2>
-        <div class="row g-3">
-            <div class="col-12 col-md-6 col-lg-3">
-                <label for="f-course" class="form-label">Course</label>
-                <select id="f-course" class="form-select" @bind="filterCourse">
-                    <option value="0">All courses</option>
-                    @foreach (var c in courses)
-                    {
-                        <option value="@c.Id">@c.Name</option>
-                    }
-                </select>
-            </div>
-            <div class="col-12 col-md-6 col-lg-3">
-                <label for="f-priority" class="form-label">Priority</label>
-                <select id="f-priority" class="form-select" @bind="filterPriority">
-                    <option value="">All priorities</option>
-                    <option value="High">High</option>
-                    <option value="Medium">Medium</option>
-                    <option value="Low">Low</option>
-                </select>
-            </div>
-            <div class="col-12 col-md-6 col-lg-3">
-                <label for="f-status" class="form-label">Status</label>
-                <select id="f-status" class="form-select" @bind="filterStatus">
-                    <option value="all">All</option>
-                    <option value="open">Not complete</option>
-                    <option value="overdue">Overdue</option>
-                    <option value="complete">Complete</option>
-                </select>
-            </div>
-            <div class="col-12 col-md-6 col-lg-3">
-                <label for="f-sort" class="form-label">Sort by</label>
-                <select id="f-sort" class="form-select" @bind="sortBy">
-                    <option value="due">Due date (soonest first)</option>
-                    <option value="priority">Priority (highest first)</option>
-                    <option value="title">Title (A to Z)</option>
-                    <option value="course">Course</option>
-                </select>
-            </div>
+<div class="sp-page sp-assignments">
+    <div class="sp-page-header">
+        <div>
+            <h1>My assignments</h1>
+            <p class="sp-page-intro">Keep track of deadlines, priorities and completed work.</p>
         </div>
-        <button type="button" class="btn btn-outline-secondary mt-3" @onclick="ClearFilters">Clear filters</button>
-        <p role="status" class="mt-2">Showing @Visible.Count of @assignments.Count assignments.</p>
-    </section>
-}
+    </div>
 
-<p role="status">@message</p>
+    @if (courses.Count == 0)
+    {
+        <div class="sp-empty-state">
+            <h2 class="h5">Add a course first</h2>
+            <p>You need at least one course before you can add assignments. <a href="courses">Add a course first.</a></p>
+        </div>
+    }
+    else
+    {
+        <section aria-labelledby="form-heading" class="sp-panel sp-form-panel mb-4">
+            <h2 id="form-heading" class="h4">@(form.Id == 0 ? "Add an assignment" : "Edit assignment")</h2>
+            <EditForm Model="form" OnValidSubmit="SaveAsync" class="sp-form-grid">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
 
-@if (assignments.Count == 0)
-{
-    <p>You have no assignments yet.</p>
-}
-else
-{
-    <table class="table">
-        <caption class="visually-hidden">Your assignments, sorted by due date</caption>
-        <thead>
-            <tr>
-                <th scope="col">Done</th>
-                <th scope="col">Assignment</th>
-                <th scope="col">Course</th>
-                <th scope="col">Due</th>
-                <th scope="col">Priority</th>
-                <th scope="col">Status</th>
-                <th scope="col">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var a in Visible)
-            {
-                <tr>
-                    <td>
-                        <input type="checkbox" class="form-check-input" checked="@a.IsComplete"
-                               @onchange="() => ToggleAsync(a.Id)" aria-label="Mark @a.Title as complete" />
-                    </td>
-                    <th scope="row">
-                        @a.Title
-                        @if (!string.IsNullOrWhiteSpace(a.Notes))
+                <div class="mb-3 sp-field">
+                    <label for="a-course" class="form-label">Course</label>
+                    <InputSelect id="a-course" class="form-select" @bind-Value="form.CourseId">
+                        <option value="0">Choose a course</option>
+                        @foreach (var c in courses)
                         {
-                            <div class="text-muted small">@a.Notes</div>
+                            <option value="@c.Id">@c.Name</option>
                         }
-                    </th>
-                    <td>@a.Course?.Name</td>
-                    <td>@a.DueDate.ToString("ddd, d MMM yyyy")</td>
-                    <td><span class="chip @PriorityClass(a.Priority)">@a.Priority</span></td>
-                    <td><span class="chip @StatusClass(a)">@StatusText(a)</span></td>
-                    <td>
-                        <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => Edit(a)" aria-label="Edit @a.Title">Edit</button>
-                        @if (confirmDeleteId == a.Id)
+                    </InputSelect>
+                </div>
+                <div class="mb-3 sp-field">
+                    <label for="a-title" class="form-label">Title</label>
+                    <InputText id="a-title" class="form-control" @bind-Value="form.Title" />
+                    <ValidationMessage For="() => form.Title" />
+                </div>
+                <div class="mb-3 sp-field">
+                    <label for="a-due" class="form-label">Due date</label>
+                    <InputDate id="a-due" class="form-control" @bind-Value="form.DueDate" />
+                    <ValidationMessage For="() => form.DueDate" />
+                </div>
+                <div class="mb-3 sp-field">
+                    <label for="a-priority" class="form-label">Priority</label>
+                    <InputSelect id="a-priority" class="form-select" @bind-Value="form.Priority">
+                        @foreach (var p in Enum.GetValues<Priority>())
                         {
-                            <button type="button" class="btn btn-sm btn-danger" @onclick="() => DeleteAsync(a.Id)" aria-label="Confirm delete @a.Title">Confirm delete</button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => confirmDeleteId = null">Cancel</button>
+                            <option value="@p">@p</option>
                         }
-                        else
+                    </InputSelect>
+                </div>
+                <div class="mb-3 sp-field sp-field-full">
+                    <label for="a-notes" class="form-label">Notes (optional)</label>
+                    <InputTextArea id="a-notes" class="form-control" rows="3" @bind-Value="form.Notes" />
+                    <ValidationMessage For="() => form.Notes" />
+                </div>
+
+                <div class="sp-form-actions">
+                    <button type="submit" class="btn btn-primary">@(form.Id == 0 ? "Add assignment" : "Save changes")</button>
+                    @if (form.Id != 0)
+                    {
+                        <button type="button" class="btn btn-outline-secondary" @onclick="CancelEdit">Cancel</button>
+                    }
+                </div>
+            </EditForm>
+        </section>
+    }
+
+    @if (assignments.Count > 0)
+    {
+        <section aria-labelledby="filter-heading" class="sp-panel sp-filter-panel mb-3">
+            <h2 id="filter-heading" class="h4">Filter and sort</h2>
+            <div class="sp-filter-grid">
+                <div class="sp-field">
+                    <label for="f-course" class="form-label">Course</label>
+                    <select id="f-course" class="form-select" @bind="filterCourse">
+                        <option value="0">All courses</option>
+                        @foreach (var c in courses)
                         {
-                            <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => confirmDeleteId = a.Id" aria-label="Delete @a.Title">Delete</button>
+                            <option value="@c.Id">@c.Name</option>
                         }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+                    </select>
+                </div>
+                <div class="sp-field">
+                    <label for="f-priority" class="form-label">Priority</label>
+                    <select id="f-priority" class="form-select" @bind="filterPriority">
+                        <option value="">All priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="sp-field">
+                    <label for="f-status" class="form-label">Status</label>
+                    <select id="f-status" class="form-select" @bind="filterStatus">
+                        <option value="all">All</option>
+                        <option value="open">Not complete</option>
+                        <option value="overdue">Overdue</option>
+                        <option value="complete">Complete</option>
+                    </select>
+                </div>
+                <div class="sp-field">
+                    <label for="f-sort" class="form-label">Sort by</label>
+                    <select id="f-sort" class="form-select" @bind="sortBy">
+                        <option value="due">Due date (soonest first)</option>
+                        <option value="priority">Priority (highest first)</option>
+                        <option value="title">Title (A to Z)</option>
+                        <option value="course">Course</option>
+                    </select>
+                </div>
+            </div>
+            <div class="sp-filter-actions">
+                <button type="button" class="btn btn-outline-secondary" @onclick="ClearFilters">Clear filters</button>
+                <p role="status" aria-live="polite" class="sp-count-message">Showing @Visible.Count of @assignments.Count assignments.</p>
+            </div>
+        </section>
+    }
+
+    <p role="status" aria-live="polite" class="sp-status-message">@message</p>
+
+    @if (assignments.Count == 0)
+    {
+        <div class="sp-empty-state">
+            <h2 class="h5">No assignments yet</h2>
+            <p>You have no assignments yet. Add an assignment using the form above.</p>
+        </div>
+    }
+    else if (Visible.Count == 0)
+    {
+        <div class="sp-empty-state">
+            <h2 class="h5">No matching assignments</h2>
+            <p>Try changing your filters or select Clear filters to see all assignments.</p>
+        </div>
+    }
+    else
+    {
+        <section aria-labelledby="assignment-list-heading" class="sp-panel">
+            <h2 id="assignment-list-heading" class="h4">Your assignments</h2>
+            <div class="sp-table-wrap" role="region" aria-label="Your assignments; scroll horizontally to see all columns" tabindex="0">
+                <table class="table sp-data-table sp-assignment-table">
+                    <caption class="visually-hidden">Your assignments, sorted using the selected filters</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Done</th>
+                            <th scope="col">Assignment</th>
+                            <th scope="col">Course</th>
+                            <th scope="col">Due</th>
+                            <th scope="col">Priority</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var a in Visible)
+                        {
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="form-check-input sp-complete-checkbox" checked="@a.IsComplete"
+                                           @onchange="() => ToggleAsync(a.Id)" aria-label="Mark @a.Title as complete" />
+                                </td>
+                                <th scope="row">
+                                    @a.Title
+                                    @if (!string.IsNullOrWhiteSpace(a.Notes))
+                                    {
+                                        <div class="text-muted small sp-assignment-notes">@a.Notes</div>
+                                    }
+                                </th>
+                                <td>@a.Course?.Name</td>
+                                <td>@a.DueDate.ToString("ddd, d MMM yyyy")</td>
+                                <td>@a.Priority</td>
+                                <td>@StatusText(a)</td>
+                                <td>
+                                    <div class="sp-table-actions">
+                                        <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => Edit(a)" aria-label="Edit @a.Title">Edit</button>
+                                        @if (confirmDeleteId == a.Id)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-danger" @onclick="() => DeleteAsync(a.Id)" aria-label="Confirm delete @a.Title">Confirm delete</button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => confirmDeleteId = null">Cancel</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => confirmDeleteId = a.Id" aria-label="Delete @a.Title">Delete</button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+</div>
 
 @code {
     private List<Course> courses = new();
@@ -248,10 +279,6 @@ else
             .ThenBy(a => a.DueDate)
             .ToListAsync();
     }
-
-    private static string PriorityClass(Priority p) => p switch { Priority.High => "chip-high", Priority.Medium => "chip-medium", _ => "chip-low" };
-
-    private static string StatusClass(Assignment a) => a.IsComplete ? "chip-complete" : (a.DueDate.Date < DateTime.Today ? "chip-overdue" : "chip-open");
 
     private static string StatusText(Assignment a)
     {
@@ -348,5 +375,4 @@ else
         await LoadAsync();
     }
 }
-
 

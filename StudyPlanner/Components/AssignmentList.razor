@@ -1,4 +1,4 @@
-﻿@using StudyPlanner.Models
+@using StudyPlanner.Models
 
 @if (Items.Count == 0)
 {
@@ -6,28 +6,30 @@
 }
 else
 {
-    <table class="table">
-        <caption class="visually-hidden">@Caption</caption>
-        <thead>
-            <tr>
-                <th scope="col">Assignment</th>
-                <th scope="col">Course</th>
-                <th scope="col">Due</th>
-                <th scope="col">Priority</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var a in Items)
-            {
+    <div class="sp-table-wrap" role="region" aria-label="@Caption; scroll horizontally to see all columns" tabindex="0">
+        <table class="table sp-data-table sp-dashboard-table">
+            <caption class="visually-hidden">@Caption</caption>
+            <thead>
                 <tr>
-                    <th scope="row">@a.Title</th>
-                    <td>@a.Course?.Name</td>
-                    <td>@a.DueDate.ToString("ddd, d MMM yyyy")</td>
-                    <td><span class="chip @PriorityClass(a.Priority)">@a.Priority</span></td>
+                    <th scope="col">Assignment</th>
+                    <th scope="col">Course</th>
+                    <th scope="col">Due</th>
+                    <th scope="col">Priority</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var a in Items)
+                {
+                    <tr>
+                        <th scope="row">@a.Title</th>
+                        <td>@a.Course?.Name</td>
+                        <td>@a.DueDate.ToString("ddd, d MMM yyyy")</td>
+                        <td><span class="chip @PriorityClass(a.Priority)">@a.Priority</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }
 
 @code {
@@ -35,6 +37,10 @@ else
     [Parameter] public string Caption { get; set; } = "";
     [Parameter] public string EmptyText { get; set; } = "Nothing here.";
 
-    private static string PriorityClass(Priority p) => p switch { Priority.High => "chip-high", Priority.Medium => "chip-medium", _ => "chip-low" };
+    private static string PriorityClass(Priority p) => p switch
+    {
+        Priority.High => "chip-high",
+        Priority.Medium => "chip-medium",
+        _ => "chip-low"
+    };
 }
-
