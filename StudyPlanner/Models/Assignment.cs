@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿// Study Planner: Assignment model. Belongs to one course and one student, with a due date, priority, notes and a completed flag.
+using System.ComponentModel.DataAnnotations;
 
 namespace StudyPlanner.Models;
 
@@ -27,3 +28,4 @@ public class Assignment
     // The id of the student who owns this assignment
     public string OwnerId { get; set; } = "";
 }
+

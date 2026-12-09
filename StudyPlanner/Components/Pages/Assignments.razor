@@ -1,4 +1,5 @@
-﻿@page "/assignments"
+﻿@* Study Planner: Assignments page. Add, edit, delete, mark complete, filter and sort. Queries are filtered by OwnerId, and the chosen course is checked to belong to the student before saving. *@
+@page "/assignments"
 @rendermode InteractiveServer
 @attribute [Authorize]
 @using System.Security.Claims
@@ -154,7 +155,7 @@ else
                         }
                     </th>
                     <td>@a.Course?.Name</td>
-                    <td>@a.DueDate.ToString("ddd, d MMM yyyy")</td>
+                    <td>@a.DueDate.ToString("ddd, d MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
                     <td><span class="chip @PriorityClass(a.Priority)">@a.Priority</span></td>
                     <td><span class="chip @StatusClass(a)">@StatusText(a)</span></td>
                     <td>
@@ -348,5 +349,7 @@ else
         await LoadAsync();
     }
 }
+
+
 
 

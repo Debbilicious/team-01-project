@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿// Study Planner: Course model. A course is owned by one student (OwnerId) and has many assignments.
+using System.ComponentModel.DataAnnotations;
 
 namespace StudyPlanner.Models;
 
@@ -20,3 +21,4 @@ public class Course
 
     public List<Assignment> Assignments { get; set; } = new();
 }
+

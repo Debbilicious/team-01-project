@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Components.Authorization;
+﻿// Study Planner: Startup. Registers Identity, Entity Framework Core (SQLite) and Blazor, creates or updates the database when the app starts, and trusts proxy headers when hosted on Render.
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using StudyPlanner.Components;
@@ -79,5 +80,6 @@ app.MapRazorComponents<App>()
 app.MapAdditionalIdentityEndpoints();
 
 app.Run();
+
 
 

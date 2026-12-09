@@ -1,4 +1,5 @@
-﻿@using StudyPlanner.Models
+﻿@* Study Planner: Reusable table of assignments (title, course, due date, priority), used by the dashboard. *@
+@using StudyPlanner.Models
 
 @if (Items.Count == 0)
 {
@@ -22,7 +23,7 @@ else
                 <tr>
                     <th scope="row">@a.Title</th>
                     <td>@a.Course?.Name</td>
-                    <td>@a.DueDate.ToString("ddd, d MMM yyyy")</td>
+                    <td>@a.DueDate.ToString("ddd, d MMM yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
                     <td><span class="chip @PriorityClass(a.Priority)">@a.Priority</span></td>
                 </tr>
             }
@@ -37,4 +38,6 @@ else
 
     private static string PriorityClass(Priority p) => p switch { Priority.High => "chip-high", Priority.Medium => "chip-medium", _ => "chip-low" };
 }
+
+
 

@@ -1,4 +1,5 @@
-﻿@page "/courses"
+﻿@* Study Planner: Courses page. A logged-in student adds, edits and deletes their own courses. Every query is filtered by the student's id (OwnerId), so students only see their own data. *@
+@page "/courses"
 @rendermode InteractiveServer
 @attribute [Authorize]
 @using System.Security.Claims
@@ -169,3 +170,4 @@ else
         await LoadAsync();
     }
 }
+

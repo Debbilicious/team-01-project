@@ -109,3 +109,5 @@ h2.h4 { color: #163C6B; }
 .btn-outline-danger { color: var(--sp-danger); border-color: var(--sp-danger); }
 .btn-outline-danger:hover, .btn-outline-danger:focus { background: var(--sp-danger); border-color: var(--sp-danger); color: #fff; }
 .btn-danger { background: var(--sp-danger); border-color: var(--sp-danger); }
+
+.chip { white-space: nowrap; }
